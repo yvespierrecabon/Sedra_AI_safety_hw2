@@ -1,4 +1,4 @@
-# Historique d'Avancement - Projet AI Safety : Devoir 2 (Vérification formelle, Robustesse, Calibration/OoD)
+# Historique d'Avancement - Projet AI Safety : Devoir 2 (Vérification formelle, Robustesse, Calibration/OoD (out-of-distribution — hors distribution))
 
 > Suit le projet **Sedra_AI_safety_hw2** : Devoir 2 du cours « AI Safety – Concepts and Techniques » (Université d'Oldenbourg), sujet `docs/AISafety_HW2.pdf`. À mettre à jour régulièrement, en cohérence avec `docs/CONTEXT.md`. Le Devoir 1 était suivi dans le dépôt `Sedra_IA_safety` (même groupe, β = 5).
 
@@ -17,18 +17,18 @@
 - [x] Sujet extrait et traduit (`docs/AISafety_HW2_traduction_fr.md`), réseau relu depuis le schéma (poids corrigés en session 2, vérifiés 600 dpi)
 - [x] **A.** Bound propagation : a∈[0,3], b∈[0,2], c∈[1,9], d∈[1,8], y1∈[3,11], y2∈[1,8]
 - [x] **B.** y1 > y2 NON prouvable par bound propagation (borne inf de y1−y2 = −5 ≤ 0)
-- [x] **C.** Encodage MILP du neurone « a » (z_a = x1+2x2−x3, big-M ReLU, M = 10⁶) — écrit dans le notebook
+- [x] **C.** Encodage MILP (Mixed-Integer Linear Programming — programmation linéaire en nombres mixtes) du neurone « a » (z_a = x1+2x2−x3, big-M ReLU (Rectified Linear Unit), M = 10⁶) — écrit dans le notebook
 - [x] **D. [Prog]** MILP du réseau complet (`scipy.optimize.milp`/HiGHS) → **min(y1−y2) = 0**, contre-exemple x* = (−1, 0, 1)
 - [x] **E.** Conclusion exacte : **y1 > y2 est FAUX** (égalité y1 = y2 = 5 en (−1,0,1)) ; identité y1−y2 = z_a+2 vérifiée par échantillonnage
 
 ### **Partie 2 (50 %) — Robustesse (MNIST)**
-- [ ] **A.** DNN ≥ 5 couches (linear/ReLU alternés) : pixels [-1,1], shuffle graine 5, images 40·i (i=1..15) + prédictions
-- [ ] **B.** FGSM sur 5 images correctes, intensités dès 0,001 jusqu'au flip ; intensité de flip par image
+- [ ] **A.** DNN (Deep Neural Network — réseau de neurones profond) ≥ 5 couches (linear/ReLU alternés) : pixels [-1,1], shuffle graine 5, images 40·i (i=1..15) + prédictions
+- [ ] **B.** FGSM (Fast Gradient Sign Method — méthode rapide du signe du gradient) sur 5 images correctes, intensités dès 0,001 jusqu'au flip ; intensité de flip par image
 - [ ] **C. [1,0]** Constante de Lipschitz par couche (norme spectrale) ; variation max de sortie pour l'intensité FGSM
 - [ ] **D.** Randomized smoothing (100 éch., σ = 0,01 / 0,1 / 0,5) sur les 5 images perturbées
 - [ ] **E. [1,0]** Quantification des entrées (ex. {-1,-0,5,0,0,5,1}) : réentraînement, mêmes perfs ?, FGSM flip ?, meilleure partition + rationale
 
-### **Partie 3 (25 %) — Calibration & OoD**
+### **Partie 3 (25 %) — Calibration & OoD (out-of-distribution — hors distribution)**
 - [ ] **A.** Reliability diagram du DNN sur MNIST
 - [ ] **B.** Fashion-MNIST dans le même DNN : images 40·i (i=1..10) + proba softmax ; histogramme des probas sur 100 images (bins 0,1) ; méthode OoD du cours (50 échantillons OoD filtrés, ID acceptés)
 - [ ] **D–F. [1,0]** deuxième méthode OoD + comparaison ; équité de l'évaluation ; KMNIST + EMNIST (alphabets)

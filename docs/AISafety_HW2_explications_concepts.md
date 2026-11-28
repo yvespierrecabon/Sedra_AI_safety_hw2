@@ -8,7 +8,7 @@
 
 ### Le réseau à vérifier
 Entrées : **x1 ∈ [-1, 1], x2 ∈ [0, 1], x3 ∈ [0, 1]** (le domaine d'entrée X est un pavé).
-- a = ReLU(+x1 + 2·x2 − x3)
+- a = ReLU(+x1 + 2·x2 − x3)   (ReLU = Rectified Linear Unit = max(0, ·))
 - b = ReLU(−x1 − 2·x2 + x3)  →  z_b = −z_a, donc **a·b = 0** (un seul des deux est non nul, sauf si z_a = 0)
 - c = ReLU(2·a + b + 1)
 - d = ReLU(a + 2·b + 1)
@@ -26,7 +26,7 @@ On obtient ainsi des bornes pour a, b, c, d, puis y1, y2.
 ### B. Peut-on prouver y1 > y2 ?
 On regarde **min(y1 − y2) = min(y1) − max(y2)** (borne inférieure de la différence). Si cette borne est **> 0**, alors y1 > y2 est prouvé partout. Sinon, la bound propagation **ne conclut pas** — ce n'est pas une preuve de l'inverse : les bornes sont une sur-approximation (les min et max de y1 et y2 ne sont pas atteints au même point d'entrée).
 
-### C. Encodage MILP du neurone « a » (big-M, M = 1 000 000)
+### C. Encodage MILP (Mixed-Integer Linear Programming — programmation linéaire en nombres mixtes) du neurone « a » (big-M, M = 1 000 000)
 Somme pondérée (pré-activation) : **z_a = +x1 + 2·x2 − x3 + 0** (biais nul) ; z_b = −z_a.
 ReLU exact par variable binaire δ ∈ {0,1} et grand M :
 - a ≥ 0
@@ -66,7 +66,7 @@ Propagation de bornes, neurone par neurone (z_a = x1 + 2x2 − x3 ∈ [−2, 3],
 
 ## Partie 2 (50 %) — Robustesse d'un classifieur MNIST
 
-### A. Le DNN de base
+### A. Le DNN (Deep Neural Network — réseau de neurones profond) de base
 - Architecture : uniquement **Linear → ReLU** en alternance, **≥ 5 couches** (ex. 784 → 128 → ReLU → 128 → ReLU → 10).
 - Pixels mis à l'échelle dans **[-1, 1]** (au lieu de [0, 1]).
 - **Shuffle avec graine = ID du groupe (β = 5)** avant l'entraînement (reproductibilité).
@@ -93,12 +93,12 @@ Discrétiser chaque pixel de [-1, 1] en une **grille finie** (ex. {-1, -0,5, 0, 
 ### A. Reliability diagram (diagramme de fiabilité)
 On regroupe les prédictions de test MNIST en **bins de confiance** (ex. 10 bins de largeur 0,1 sur la probabilité softmax max). Pour chaque bin, on trace **confiance moyenne vs fréquence réelle de justesse**. Un classifieur **calibré** a sa courbe sur la diagonale. Écart moyen pondéré = **ECE** (Expected Calibration Error).
 
-### B. OoD avec Fashion-MNIST
+### B. OoD (out-of-distribution — hors distribution) avec Fashion-MNIST
 Même DNN (entraîné sur MNIST), entrées Fashion-MNIST (vêtements) :
 - images n° 40·i (i = 1..10) avec prédiction + proba softmax (souvent très confiantes à tort → le problème OoD) ;
 - histogramme des probas softmax sur 100 images Fashion-MNIST (bins de 0,1) ;
-- **une méthode OoD vue en cours** pour séparer ID (MNIST) et OoD (50 échantillons Fashion-MNIST) — candidats classiques : **MSP** (max softmax probability, baseline), **energy score**, **ODIN**, **Mahalanobis** (choisir celles du cours) ;
-- [1,0] une **deuxième méthode** + comparaison (ex. AUROC, FPR à 95 % de TPR) ;
+- **une méthode OoD vue en cours** pour séparer ID (in-distribution — dans la distribution, ici MNIST) et OoD (50 échantillons Fashion-MNIST) — candidats classiques : **MSP** (Maximum Softmax Probability — probabilité softmax maximale, baseline), **energy score**, **ODIN**, **Mahalanobis** (choisir celles du cours) ;
+- [1,0] une **deuxième méthode** + comparaison (ex. AUROC — aire sous la courbe ROC, FPR (taux de faux positifs) à 95 % de TPR (taux de vrais positifs)) ;
 - [1,0] équité de l'évaluation : seuil réglé sur un jeu OoD marche-t-il sur un autre ? biais de seuil, etc. ;
 - [1,0] généralisation à **KMNIST** (caractères japonais) et **EMNIST** (lettres) : mêmes performances ?
 

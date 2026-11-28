@@ -4,9 +4,9 @@ Projet de soutien pour le **Devoir 2 du cours « AI Safety – Concepts and Tech
 
 - **Échéance stricte : 15 décembre 2026, 12h00 heure d'Allemagne**
 - **Oral : 16 ou 17 décembre 2026**, créneau de 45 min (inscription via feuille Google partagée)
-- **Partie 1 (25 %)** : vérification formelle d'un petit réseau — bound propagation + encodage MILP (big-M ReLU)
-- **Partie 2 (50 %)** : robustesse d'un DNN MNIST — FGSM, constante de Lipschitz, randomized smoothing, quantification des entrées
-- **Partie 3 (25 %)** : calibration & détection OoD — reliability diagram, Fashion-MNIST / KMNIST / EMNIST
+- **Partie 1 (25 %)** : vérification formelle d'un petit réseau — bound propagation + encodage MILP (Mixed-Integer Linear Programming — programmation linéaire en nombres mixtes) big-M du ReLU (Rectified Linear Unit — max(0, ·))
+- **Partie 2 (50 %)** : robustesse d'un DNN (Deep Neural Network — réseau de neurones profond) sur MNIST — FGSM (Fast Gradient Sign Method — méthode rapide du signe du gradient), constante de Lipschitz, randomized smoothing, quantification des entrées
+- **Partie 3 (25 %)** : calibration & détection OoD (out-of-distribution — hors distribution) — reliability diagram, Fashion-MNIST / KMNIST / EMNIST
 
 Sujet officiel : [docs/AISafety_HW2.pdf](docs/AISafety_HW2.pdf) · Traduction FR : [docs/AISafety_HW2_traduction_fr.md](docs/AISafety_HW2_traduction_fr.md) · Concepts expliqués : [docs/AISafety_HW2_explications_concepts.md](docs/AISafety_HW2_explications_concepts.md)
 
