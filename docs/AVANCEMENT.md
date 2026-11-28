@@ -146,13 +146,15 @@ Sedra_AI_safety_hw2/
 - Résultats : ECE = 0,0013 ; proba max moyenne OoD = 0,73 ; MSP AUROC 0,900 / énergie 0,924 (énergie meilleure) ; KMNIST AUROC ≈ 0,90, EMNIST-letters ≈ 0,83 ; le seuil fixé sur Fashion-MNIST ne transfère que partiellement (TPR 37–59 %) → argument pour B.e.
 - Correction en cours de route : sens du seuil MSP/énergie dans le TPR au seuil transféré (TPR = score > seuil), vérifié.
 
+- Rédaction de `report/resume_travail.md` : résumé par partie (travail, problèmes, choix, résultats) — brouillon GenAI à reformuler par le groupe.
+
 #### **Prochaines Actions Immédiates**
-- Livrables : rapport PDF (3 parties + déclaration GenAI + notes visées), ZIP à rohan.menon@uol.de, cheat sheet pour l'oral.
+- Livrables : rapport PDF (à partir de `report/resume_travail.md` + déclaration GenAI + notes visées), ZIP à rohan.menon@uol.de, cheat sheet pour l'oral.
 
 ---
 
 ## **Calendrier des Sessions**
-- **Session 5** : Partie 3 terminée — notebook exécuté + export HTML (calibration, OoD Fashion-MNIST/KMNIST/EMNIST).
+- **Session 5** : Partie 3 terminée — notebook exécuté + export HTML (calibration, OoD Fashion-MNIST/KMNIST/EMNIST) ; brouillon `report/resume_travail.md` rédigé.
 - **Session 4** : Partie 2 terminée — notebook exécuté + export HTML (DNN MNIST, FGSM, Lipschitz, smoothing, quantification).
 - **Session 3** : Partie 1 terminée — notebook exécuté + export HTML (bound propagation + MILP, min(y1−y2) = 0).
 - **Session 2** : correction des poids du réseau (Partie 1) après vérification 600 dpi — a = ReLU(+x1+2x2−x3), b = ReLU(−x1−2x2+x3).
