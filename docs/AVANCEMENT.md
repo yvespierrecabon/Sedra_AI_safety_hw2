@@ -22,11 +22,11 @@
 - [x] **E.** Conclusion exacte : **y1 > y2 est FAUX** (égalité y1 = y2 = 5 en (−1,0,1)) ; identité y1−y2 = z_a+2 vérifiée par échantillonnage
 
 ### **Partie 2 (50 %) — Robustesse (MNIST)**
-- [ ] **A.** DNN (Deep Neural Network — réseau de neurones profond) ≥ 5 couches (linear/ReLU alternés) : pixels [-1,1], shuffle graine 5, images 40·i (i=1..15) + prédictions
-- [ ] **B.** FGSM (Fast Gradient Sign Method — méthode rapide du signe du gradient) sur 5 images correctes, intensités dès 0,001 jusqu'au flip ; intensité de flip par image
-- [ ] **C. [1,0]** Constante de Lipschitz par couche (norme spectrale) ; variation max de sortie pour l'intensité FGSM
-- [ ] **D.** Randomized smoothing (100 éch., σ = 0,01 / 0,1 / 0,5) sur les 5 images perturbées
-- [ ] **E. [1,0]** Quantification des entrées (ex. {-1,-0,5,0,0,5,1}) : réentraînement, mêmes perfs ?, FGSM flip ?, meilleure partition + rationale
+- [x] **A.** DNN (Deep Neural Network — réseau de neurones profond) 5 couches (784→128→ReLU→128→ReLU→10), pixels [-1,1], shuffle graine 5, acc_test = 96,23 % (3 époques) ; images 40·i (i=1..15) du test permuté (graine 5) montrées, 14/15 correctes
+- [x] **B.** FGSM (Fast Gradient Sign Method — méthode rapide du signe du gradient) sur 5 images correctes : ε_flip = 0,120 / 0,296 / 0,172 / 0,180 / 0,204 (clip [-1,1], ε balayé dès 0,001)
+- [x] **C. [1,0]** ‖W‖₂ par couche = 3,886 / 2,409 / 1,419 → L_total = 13,28 ; borne L·ε·√784 respectée (très large) vs ‖Δsortie‖₂ observée
+- [x] **D.** Randomized smoothing (100 éch., σ = 0,01 / 0,1 / 0,5) : les 5 images FGSM redeviennent **correctes** aux 3 σ ✅
+- [x] **E. [1,0]** Quantification 5 niveaux {-1,-0,5,0,0,5,1} : acc 96,05 % (mêmes 3 époques, vs 96,23 % base) ; FGSM continu flippe encore (ε ≈ 0,14–0,31) mais l'attaque **re-quantifiée est absorbée** (4/5 pas de flip) ; grille 9 niveaux (pas 0,25) : acc 96,04 %, ε_flip légèrement plus haut — rationale documentée
 
 ### **Partie 3 (25 %) — Calibration & OoD (out-of-distribution — hors distribution)**
 - [ ] **A.** Reliability diagram du DNN sur MNIST
@@ -123,9 +123,21 @@ Sedra_AI_safety_hw2/
 #### **Prochaines Actions Immédiates**
 - Partie 2 : télécharger MNIST (torchvision), entraîner le DNN (≥ 5 couches, graine 5), tâches A–E.
 
+### **Session 4 — Partie 2 : notebook robustesse MNIST exécuté**
+
+#### **Actions Réalisées**
+- Création de `notebooks/partie2_robustesse_mnist.ipynb` (GenAI assisté, déclaré) : chargement MNIST (pixels [-1,1]), DNN 5 couches entraîné 3 époques (graine 5), images 40·i, FGSM, Lipschitz, randomized smoothing, quantification 5 et 9 niveaux.
+- Notebook **exécuté** + export HTML `report/partie2_robustesse_mnist.html`.
+- Résultats : acc_test 96,23 % ; ε_flip FGSM ∈ [0,12 ; 0,30] ; L_total = 13,28 (borne Lipschitz respectée) ; smoothing restaure la bonne classe pour les 5 images aux 3 σ ; modèle quantifié ≈ même accuracy (96,05 %), attaque re-quantifiée absorbée 4/5.
+- MNIST téléchargé dans `data/` (git-ignoré) ; torch 2.15.0+cpu.
+
+#### **Prochaines Actions Immédiates**
+- Partie 3 : calibration (reliability diagram) + OoD (Fashion-MNIST, KMNIST, EMNIST).
+
 ---
 
 ## **Calendrier des Sessions**
+- **Session 4** : Partie 2 terminée — notebook exécuté + export HTML (DNN MNIST, FGSM, Lipschitz, smoothing, quantification).
 - **Session 3** : Partie 1 terminée — notebook exécuté + export HTML (bound propagation + MILP, min(y1−y2) = 0).
 - **Session 2** : correction des poids du réseau (Partie 1) après vérification 600 dpi — a = ReLU(+x1+2x2−x3), b = ReLU(−x1−2x2+x3).
 - **Session 1** : mise en contexte Devoir 2 ; traduction + concepts + environnement sandbox.
