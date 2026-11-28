@@ -95,7 +95,7 @@ Réseau donné sur le schéma (entrées **x1 ∈ [-1,1], x2 ∈ [0,1], x3 ∈ [0
    - guider les choix expérimentaux (graines, métriques) sans faire le travail à la place — chaque membre doit pouvoir tout expliquer à l'oral.
 5. **Clarté** : sections `##`/`###`, listes à puces pour les éléments dynamiques.
 6. **Acronymes** : tout acronyme est **désacronymisé à sa première utilisation** dans chaque document et dans les échanges (ex. MILP = Mixed-Integer Linear Programming — programmation linéaire en nombres mixtes ; ReLU = Rectified Linear Unit ; DNN = Deep Neural Network — réseau de neurones profond ; FGSM = Fast Gradient Sign Method ; OoD = out-of-distribution — hors distribution ; ID = in-distribution). Ensuite, la forme courte est acceptée.
-7. **Gabarit réutilisable** : un modèle générique de `CONTEXT.md` pour les prochains projets est conservé **hors dépôt** (sandbox) : `/workspace/templates/CONTEXT_TEMPLATE.md` — à recopier en `docs/CONTEXT.md` au démarrage de chaque nouveau projet.
+7. **Gabarits réutilisables** : pour les prochains projets, deux modèles génériques sont conservés **hors dépôt** (sandbox) : `/workspace/templates/CONTEXT_TEMPLATE.md` et `/workspace/templates/AVANCEMENT_TEMPLATE.md` (également embarqués comme assets dans la skill privée `context-template`) — à recopier en `docs/CONTEXT.md` et `docs/AVANCEMENT.md` au démarrage de chaque nouveau projet.
 
 ---
 
