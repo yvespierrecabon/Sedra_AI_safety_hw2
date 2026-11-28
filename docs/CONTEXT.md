@@ -94,6 +94,7 @@ Réseau donné sur le schéma (entrées **x1 ∈ [-1,1], x2 ∈ [0,1], x3 ∈ [0
    - explications conceptuelles claires et interprétation des résultats ;
    - guider les choix expérimentaux (graines, métriques) sans faire le travail à la place — chaque membre doit pouvoir tout expliquer à l'oral.
 5. **Clarté** : sections `##`/`###`, listes à puces pour les éléments dynamiques.
+6. **Acronymes** : tout acronyme est **désacronymisé à sa première utilisation** dans chaque document et dans les échanges (ex. MILP = Mixed-Integer Linear Programming — programmation linéaire en nombres mixtes ; ReLU = Rectified Linear Unit ; DNN = Deep Neural Network — réseau de neurones profond ; FGSM = Fast Gradient Sign Method ; OoD = out-of-distribution — hors distribution ; ID = in-distribution). Ensuite, la forme courte est acceptée.
 
 ---
 
