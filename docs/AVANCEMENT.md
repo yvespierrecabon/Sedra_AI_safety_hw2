@@ -14,12 +14,12 @@
 - [ ] Inscription au **créneau d'oral** (16 ou 17 déc. 2026, feuille Google du sujet)
 
 ### **Partie 1 (25 %) — Vérification formelle**
-- [x] Sujet extrait et traduit (`docs/AISafety_HW2_traduction_fr.md`), réseau relu depuis le schéma
-- [ ] **A.** Bound propagation : min/max de chaque neurone (a, b, c, d, y1, y2) sur X = [-1,1]×[0,1]×[0,1]
-- [ ] **B.** y1 > y2 prouvable par bound propagation ?
-- [ ] **C.** Encodage MILP du neurone « a » (somme pondérée + big-M ReLU, M = 10⁶)
-- [ ] **D. [Prog]** MILP du réseau complet → minimum de y1 − y2 (`scipy.optimize.milp`, HiGHS)
-- [ ] **E.** Conclusion exacte : y1 > y2 tient-il ?
+- [x] Sujet extrait et traduit (`docs/AISafety_HW2_traduction_fr.md`), réseau relu depuis le schéma (poids corrigés en session 2, vérifiés 600 dpi)
+- [x] **A.** Bound propagation : a∈[0,3], b∈[0,2], c∈[1,9], d∈[1,8], y1∈[3,11], y2∈[1,8]
+- [x] **B.** y1 > y2 NON prouvable par bound propagation (borne inf de y1−y2 = −5 ≤ 0)
+- [x] **C.** Encodage MILP du neurone « a » (z_a = x1+2x2−x3, big-M ReLU, M = 10⁶) — écrit dans le notebook
+- [x] **D. [Prog]** MILP du réseau complet (`scipy.optimize.milp`/HiGHS) → **min(y1−y2) = 0**, contre-exemple x* = (−1, 0, 1)
+- [x] **E.** Conclusion exacte : **y1 > y2 est FAUX** (égalité y1 = y2 = 5 en (−1,0,1)) ; identité y1−y2 = z_a+2 vérifiée par échantillonnage
 
 ### **Partie 2 (50 %) — Robustesse (MNIST)**
 - [ ] **A.** DNN ≥ 5 couches (linear/ReLU alternés) : pixels [-1,1], shuffle graine 5, images 40·i (i=1..15) + prédictions
@@ -112,9 +112,21 @@ Sedra_AI_safety_hw2/
 - ✅ Vérification à haute résolution : image native embarquée dans le PDF (835×382), image uploadée par l'utilisateur, rendu 600 dpi de la page 3 → lecture convergente : **x1→a=+1, x2→a=+2, x3→a=−1, x1→b=−1, x2→b=−2, x3→b=+1**, soit z_b = −z_a (cohérence de conception : a et b = parties positive/négative de z_a). Couches suivantes inchangées : a→c=2, b→c=1, a→d=1, b→d=2 ; biais a=0, b=0, c=1, d=1 ; c→y1=1, d→y2=1 ; biais y1=2, y2=0.
 - Correction propagée dans `CONTEXT.md`, `AVANCEMENT.md`, `AISafety_HW2_explications_concepts.md`.
 
+### **Session 3 — Partie 1 : notebook exécuté (bound propagation + MILP)**
+
+#### **Actions Réalisées**
+- Création de `notebooks/partie1_verification_formelle.ipynb` (rédaction assistée GenAI, déclarée dans le notebook) : réseau, bound propagation couche par couche, test B, encodage big-M du neurone a (M = 10⁶), MILP complet résolu avec `scipy.optimize.milp` (HiGHS).
+- Notebook **exécuté avec sorties enregistrées** + export HTML `report/partie1_verification_formelle.html`.
+- Résultats : bornes a∈[0,3], b∈[0,2], c∈[1,9], d∈[1,8], y1∈[3,11], y2∈[1,8] ; **B** : borne inf(y1−y2) = −5 → pas de preuve ; **D/E** : min(y1−y2) = **0** (optimal HiGHS), contre-exemple x* = (−1, 0, 1), y1 = y2 = 5 → **y1 > y2 est faux** ; vérification par échantillonnage (200 000 points, graine 5) : identité y1−y2 = z_a + 2 (écart 4e-16).
+- Mise à jour du tableau d'avancement Partie 1 (A–E ✅).
+
+#### **Prochaines Actions Immédiates**
+- Partie 2 : télécharger MNIST (torchvision), entraîner le DNN (≥ 5 couches, graine 5), tâches A–E.
+
 ---
 
 ## **Calendrier des Sessions**
+- **Session 3** : Partie 1 terminée — notebook exécuté + export HTML (bound propagation + MILP, min(y1−y2) = 0).
 - **Session 2** : correction des poids du réseau (Partie 1) après vérification 600 dpi — a = ReLU(+x1+2x2−x3), b = ReLU(−x1−2x2+x3).
 - **Session 1** : mise en contexte Devoir 2 ; traduction + concepts + environnement sandbox.
 
