@@ -29,9 +29,13 @@
 - [x] **E. [1,0]** Quantification 5 niveaux {-1,-0,5,0,0,5,1} : acc 96,05 % (mêmes 3 époques, vs 96,23 % base) ; FGSM continu flippe encore (ε ≈ 0,14–0,31) mais l'attaque **re-quantifiée est absorbée** (4/5 pas de flip) ; grille 9 niveaux (pas 0,25) : acc 96,04 %, ε_flip légèrement plus haut — rationale documentée
 
 ### **Partie 3 (25 %) — Calibration & OoD (out-of-distribution — hors distribution)**
-- [ ] **A.** Reliability diagram du DNN sur MNIST
-- [ ] **B.** Fashion-MNIST dans le même DNN : images 40·i (i=1..10) + proba softmax ; histogramme des probas sur 100 images (bins 0,1) ; méthode OoD du cours (50 échantillons OoD filtrés, ID acceptés)
-- [ ] **D–F. [1,0]** deuxième méthode OoD + comparaison ; équité de l'évaluation ; KMNIST + EMNIST (alphabets)
+- [x] **A.** Reliability diagram MNIST (10 bins) tracé ; **ECE (Expected Calibration Error) = 0,0013** — DNN bien calibré
+- [x] **B.a** Fashion-MNIST images 40·i (i=1..10) : prédiction + proba softmax affichées (grille)
+- [x] **B.b** Histogramme des probas max sur 100 Fashion-MNIST (bins 0,1) : moyenne = 0,7296 (confiant à tort)
+- [x] **B.c** Méthode 1 = **MSP (Maximum Softmax Probability)** : AUROC = 0,900, FPR@95TPR = 0,457, TPR(50 OoD, seuil 95% ID, proba ≥ 0,7262) = 48 %
+- [x] **B.d [1,0]** Méthode 2 = **energy score** : AUROC = 0,924, FPR@95TPR = 0,337, TPR = 64 % → meilleure que MSP
+- [x] **B.e [1,0]** Discussion équité rédigée (transfert de seuil) + chiffres B.f
+- [x] **B.f [1,0]** KMNIST : AUROC 0,904 (MSP) / 0,911 (énergie), TPR seuil transféré 44 %/59 % ; EMNIST-letters : AUROC 0,836/0,821, TPR 37 %/42 %
 
 ### **Livrables**
 - [ ] Notebooks exécutés (code + sorties) + exports HTML/PDF
@@ -134,9 +138,21 @@ Sedra_AI_safety_hw2/
 #### **Prochaines Actions Immédiates**
 - Partie 3 : calibration (reliability diagram) + OoD (Fashion-MNIST, KMNIST, EMNIST).
 
+### **Session 5 — Partie 3 : notebook calibration & OoD exécuté**
+
+#### **Actions Réalisées**
+- Création de `notebooks/partie3_calibration_ood.ipynb` (GenAI assisté, déclaré) : même DNN réentraîné (graine 5, 3 époques, acc 96,23 %), reliability diagram + ECE, Fashion-MNIST (images 40·i, histogramme 100 images), détecteurs MSP et energy score (AUROC, FPR@95TPR, TPR@seuil 95% ID), évaluation KMNIST + EMNIST-letters.
+- Notebook **exécuté** + export HTML `report/partie3_calibration_ood.html`. Datasets Fashion-MNIST/KMNIST/EMNIST téléchargés dans `data/`.
+- Résultats : ECE = 0,0013 ; proba max moyenne OoD = 0,73 ; MSP AUROC 0,900 / énergie 0,924 (énergie meilleure) ; KMNIST AUROC ≈ 0,90, EMNIST-letters ≈ 0,83 ; le seuil fixé sur Fashion-MNIST ne transfère que partiellement (TPR 37–59 %) → argument pour B.e.
+- Correction en cours de route : sens du seuil MSP/énergie dans le TPR au seuil transféré (TPR = score > seuil), vérifié.
+
+#### **Prochaines Actions Immédiates**
+- Livrables : rapport PDF (3 parties + déclaration GenAI + notes visées), ZIP à rohan.menon@uol.de, cheat sheet pour l'oral.
+
 ---
 
 ## **Calendrier des Sessions**
+- **Session 5** : Partie 3 terminée — notebook exécuté + export HTML (calibration, OoD Fashion-MNIST/KMNIST/EMNIST).
 - **Session 4** : Partie 2 terminée — notebook exécuté + export HTML (DNN MNIST, FGSM, Lipschitz, smoothing, quantification).
 - **Session 3** : Partie 1 terminée — notebook exécuté + export HTML (bound propagation + MILP, min(y1−y2) = 0).
 - **Session 2** : correction des poids du réseau (Partie 1) après vérification 600 dpi — a = ReLU(+x1+2x2−x3), b = ReLU(−x1−2x2+x3).
